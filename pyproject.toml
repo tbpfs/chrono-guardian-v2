@@ -1,0 +1,25 @@
+[project]
+name = "chrono-guardian-v2"
+version = "2.0.0"
+description = "Chrono Guardian 2.0 — Multi-Agent Socratic Tutor on Google ADK & Vertex AI RAG Engine"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "google-adk>=1.0.0",
+    "google-genai>=1.0.0",
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

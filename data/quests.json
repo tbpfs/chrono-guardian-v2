@@ -1,0 +1,326 @@
+[
+  {
+    "id": "sci_shadow_dir",
+    "kingdom": "science",
+    "realm_hat": "life",
+    "title_zh": "清晨太陽的影子密碼",
+    "title_en": "Morning Sun & Shadow Direction",
+    "prompt_zh": "早上七點，太陽從東邊升起，你站在操場面向北方。請問你的影子會指向哪一個方向？",
+    "prompt_en": "At 7 AM the sun rises in the east while you stand facing north. Which direction does your shadow point?",
+    "corpus_doc_id": "science_light_shadow",
+    "accepted_answers": ["西", "西方", "西邊", "往西", "west", "to the west", "westward"],
+    "forbidden_leak_tokens": ["西方", "西邊", "往西", "向西", "westward", "points west", "point west", "is west", "in the west"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "先回想光的特性：光在空氣中會怎麼前進？遇到不透明的身體時，光線照不到的暗區會出現在身體的哪一側？",
+        "en": "Think about how light travels in air: when your body blocks light, which side of you stays in the dark?"
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "就像拿手電筒從右邊照你的馬克杯，陰影一定會躲在杯子的「相反那一邊」。現在太陽在東邊，想想東邊的對面是什麼方向？",
+        "en": "Imagine shining a flashlight at a mug from the right—the shadow hides on the exact opposite side. If the sun is in the east, what is opposite east?"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "步驟一：面朝北時，右手邊是東、左手邊是西。步驟二：影子只看「光源的相反方向」，不管你臉朝哪裡。請回答東的對面是哪個方位？",
+        "en": "Step 1: Facing north, east is to your right and the opposite side is to your left. Step 2: Shadow direction ignores which way your face turns. Name the opposite of east."
+      }
+    ]
+  },
+  {
+    "id": "sci_kettle_mist",
+    "kingdom": "science",
+    "realm_hat": "lab",
+    "title_zh": "熱水壺冒出的白煙真相",
+    "title_en": "Mystery of the Kettle's White Mist",
+    "prompt_zh": "熱水煮沸時，壺嘴外看到的「白煙」其實是水的哪一種狀態？",
+    "prompt_en": "When a kettle boils, the visible 'white mist' outside the spout is actually which state of water?",
+    "corpus_doc_id": "science_states_of_matter",
+    "accepted_answers": ["液態", "液體", "小水滴", "水滴", "水珠", "liquid", "tiny water droplets", "water droplets", "droplets"],
+    "forbidden_leak_tokens": ["小水滴", "水滴", "水珠", "液態", "液體", "liquid", "droplets", "droplet"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "先檢驗一個關鍵事實：真正氣態的「水蒸氣」用肉眼看得到嗎？",
+        "en": "Check one key science fact first: can your eyes actually see true gaseous water vapor?"
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "冬天的早晨對著鏡子哈氣，或是冰飲料罐外面冒汗，原本看不見的氣體遇冷會變成什麼，才讓我們突然看見它？",
+        "en": "When you breathe onto a cold mirror or see sweat on an iced can, what does invisible gas turn into when it cools down?"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "步驟一：壺嘴緊貼出口有一小段透明無色區域，那裡才是氣態。步驟二：往外碰到冷空氣後發生「凝結」，變回我們看得到的那一態。請問是固態、液態還是氣態？",
+        "en": "Step 1: Right at the spout there is a tiny clear gap—that is gas. Step 2: Further out, cooling causes condensation back into a visible state. Solid, liquid, or gas?"
+      }
+    ]
+  },
+  {
+    "id": "sci_battery_parallel",
+    "kingdom": "science",
+    "realm_hat": "lab",
+    "title_zh": "營地手電筒怎麼接更久",
+    "title_en": "Longer-Lasting Camp Circuit",
+    "prompt_zh": "你有兩顆相同電池與一顆燈泡，想讓燈泡亮度和一顆電池差不多、但「可以亮更久」，應該用哪一種電池接法？",
+    "prompt_en": "You have two identical batteries and one bulb. To keep similar brightness while lasting longer, which battery connection should you use?",
+    "corpus_doc_id": "science_circuits",
+    "accepted_answers": ["並聯", "電池並聯", "parallel", "parallel connection", "in parallel"],
+    "forbidden_leak_tokens": ["並聯", "parallel"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "電池有兩種接法：一種會讓電壓疊加變超亮但耗電快，另一種則讓兩顆電池一起分擔供電。",
+        "en": "There are two main ways to connect batteries: one stacks voltage for extra brightness, while the other shares the workload for longer life."
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "想像兩個人「排成一排」推箱子會爆發力更強，還是「並肩站在一起」輪流分擔體力更能撐很久？",
+        "en": "Think of two runners: stacking effort sprints faster, while running side-by-side shares the load and lasts longer."
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "正極接負極會讓電壓加倍；正極接正極、負極接負極則維持單顆電壓。想維持原本亮度但更持久，這叫「串聯」還是另一種「並…」接法？",
+        "en": "Positive-to-negative doubles voltage; positive-to-positive keeps single-battery voltage for longer life. Between series and the side-by-side circuit type, which matches?"
+      }
+    ]
+  },
+  {
+    "id": "math_chicken_rabbit",
+    "kingdom": "math",
+    "realm_hat": "math",
+    "title_zh": "農場雞兔同籠推理",
+    "title_en": "Farmyard Chickens & Rabbits",
+    "prompt_zh": "籠子裡有雞和兔子共 10 隻，數一數總共有 28 隻腳。請問籠子裡有幾隻兔子？",
+    "prompt_en": "A pen holds 10 chickens and rabbits in total, with 28 legs altogether. How many rabbits are in the pen?",
+    "corpus_doc_id": "math_chicken_rabbit",
+    "accepted_answers": ["4", "4隻", "四隻", "4隻兔子", "4 rabbits", "four"],
+    "forbidden_leak_tokens": ["4隻", "四隻", "4 rabbits", "answer is 4", "是4", "有4隻", "equals 4", "為4"],
+    "math_expression": "(28 - 10 * 2) / (4 - 2)",
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "先別急著瞎猜組合，試試「假設法」：如果這 10 隻全部都是雞，總共會有幾隻腳？",
+        "en": "Skip random guessing and try the assumption method: if all 10 animals were chickens, how many legs would there be?"
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "每把 1 隻雞悄悄換成 1 隻兔子，腳的數量就會多出 2 隻（因為 4 − 2 = 2）。現在看看我們比真實的 28 隻腳「少了幾隻腳」？",
+        "en": "Every time you swap 1 chicken for 1 rabbit, you gain 2 legs (4 − 2 = 2). How many legs short are we compared to 28?"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "步驟一：10 × 2 = 20 隻腳。步驟二：28 − 20 = 8 隻缺少的腳。步驟三：把這 8 隻腳除以每次交換增加的 2 隻腳，算出來的數字就是兔子數量！",
+        "en": "Step 1: 10 × 2 = 20 legs. Step 2: 28 − 20 = 8 missing legs. Step 3: Divide 8 by 2 legs per swap—what do you get?"
+      }
+    ]
+  },
+  {
+    "id": "math_ratio_coins",
+    "kingdom": "math",
+    "realm_hat": "math",
+    "title_zh": "探險寶藏比例分配",
+    "title_en": "Expedition Coin Ratio Split",
+    "prompt_zh": "小甲魚和小夥伴把 45 枚探險金幣依照 2 : 3 的比例分給兩人（分得較多的是後者）。請問分得較少的那一位拿走幾枚金幣？",
+    "prompt_en": "Two explorers split 45 coins in a 2 : 3 ratio. How many coins does the explorer with the smaller share receive?",
+    "corpus_doc_id": "math_fractions_ratio",
+    "accepted_answers": ["18", "18枚", "十八枚", "18 coins", "eighteen"],
+    "forbidden_leak_tokens": ["18枚", "十八枚", "18 coins", "answer is 18", "是18", "拿18", "為18", "equals 18"],
+    "math_expression": "45 / (2 + 3) * 2",
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "比例 2 : 3 的意思是把全部金幣先切成一樣大的「等分」。先算算看總共切成幾等分？",
+        "en": "A 2 : 3 ratio means dividing all coins into equal shares. How many equal shares are there altogether?"
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "把 45 枚金幣裝進 5 個一樣大的小布袋（因為 2 + 3 = 5），先算出「每個小布袋」裡面有幾枚金幣？",
+        "en": "Imagine packing 45 coins evenly into 5 pouches (since 2 + 3 = 5). How many coins fit in 1 pouch?"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "步驟一：45 ÷ 5 = 9（每份 9 枚）。步驟二：分得較少的人拿 2 份，所以請算 9 × 2 等於多少？",
+        "en": "Step 1: 45 ÷ 5 = 9 coins per pouch. Step 2: The smaller share gets 2 pouches, so compute 9 × 2."
+      }
+    ]
+  },
+  {
+    "id": "math_stair_pattern",
+    "kingdom": "math",
+    "realm_hat": "math",
+    "title_zh": "石階數列的隱藏規律",
+    "title_en": "Hidden Pattern on the Stone Steps",
+    "prompt_zh": "古堡石階上刻著一串數字：2、4、7、11、16、？。請問下一個問號應該是哪個數字？",
+    "prompt_en": "Carved on castle steps is the sequence: 2, 4, 7, 11, 16, ?. What number comes next?",
+    "corpus_doc_id": "math_number_patterns",
+    "accepted_answers": ["22", "二十二", "twenty-two", "twenty two"],
+    "forbidden_leak_tokens": ["22", "二十二", "twenty-two", "twenty two"],
+    "math_expression": "16 + 6",
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "別急著猜最後一個數，先把「相鄰兩個數字之間的差」一個一個寫出來觀察。",
+        "en": "Do not guess the next number yet—write down the jump (difference) between each pair of adjacent numbers."
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "這組差值就像樓梯越來越寬：從 2 到 4 跳 +2，從 4 到 7 跳 +3，接下來呢？",
+        "en": "The jumps grow like widening steps: from 2 to 4 is +2, from 4 to 7 is +3. What is the pattern in the jumps?"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "已觀察到的差值依序是 +2、+3、+4、+5，所以下一步應該比 16 多 6。請算出 16 + 6 的結果！",
+        "en": "The jumps are +2, +3, +4, +5, so the next jump is +6. Compute 16 + 6!"
+      }
+    ]
+  },
+  {
+    "id": "hist_zeelandia_year",
+    "kingdom": "history",
+    "realm_hat": "history",
+    "title_zh": "熱蘭遮城的建城年份",
+    "title_en": "Founding Year of Fort Zeelandia",
+    "prompt_zh": "荷蘭東印度公司在台灣南部「大員」（今台南安平）興建熱蘭遮城，是從西元哪一年開始的？",
+    "prompt_en": "In what year did the Dutch East India Company begin building Fort Zeelandia in Tayouan (modern Anping, Tainan)?",
+    "corpus_doc_id": "history_zeelandia",
+    "accepted_answers": ["1624", "1624年", "西元1624年"],
+    "forbidden_leak_tokens": ["1624"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "先定位時代：這是十七世紀上半葉，而且比西班牙人進入北台灣基隆（1626 年）還要早兩年。",
+        "en": "Anchor the era: it is in the first half of the 17th century, exactly two years before the Spanish arrived in Keelung (1626)."
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "台南剛慶祝過盛大的「臺南 400」里程碑，用 2024 年往前倒推 400 年試試看！",
+        "en": "Tainan celebrated its 400th milestone in 2024—try subtracting 400 years from 2024!"
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "步驟一：西班牙入北台是 1626 年。步驟二：荷蘭入大員早 2 年，計算 1626 − 2 就能得到這個四位數西元年！",
+        "en": "Step 1: Spanish arrival in northern Taiwan was 1626. Step 2: Subtract 2 years to get the founding year of Fort Zeelandia."
+      }
+    ]
+  },
+  {
+    "id": "hist_koxinga_landing",
+    "kingdom": "history",
+    "realm_hat": "history",
+    "title_zh": "鄭成功登陸的水道線索",
+    "title_en": "Koxinga's Landing Waterway",
+    "prompt_zh": "西元 1661 年，鄭成功率軍橫渡海峽，選擇從哪一個水道進入台江內海包圍熱蘭遮城？",
+    "prompt_en": "In 1661, through which historic waterway did Koxinga enter the Taijiang Inner Sea to besiege Fort Zeelandia?",
+    "corpus_doc_id": "history_koxinga_tainan",
+    "accepted_answers": ["鹿耳門", "鹿耳門水道", "luermen", "luerhmen"],
+    "forbidden_leak_tokens": ["鹿耳門", "luermen", "luerhmen"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "這個地名位於今天台南安南區一帶，是一個以「動物部位＋門」命名的著名古水道。",
+        "en": "This place name sits in modern Annan District, Tainan, and translates poetically to an animal's ear plus 'gate'."
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "想像古時候的航道兩旁像「梅花鹿的耳朵」一樣彎曲並立，讓大型戰船趁漲潮偷偷駛進內海。",
+        "en": "Picture two sandbars shaped like a deer's ears guarding the narrow sea gate where ships slipped in at high tide."
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "提示三個字：第一個字是大航海時代台灣外銷很有名的動物「鹿」，第三個字是出入口「門」，中間是聽聲音的器官。合起來怎麼唸？",
+        "en": "Three characters: Deer (鹿) + Ear (耳) + Gate (門). Put them together in Traditional Chinese or romanization!"
+      }
+    ]
+  },
+  {
+    "id": "hist_liu_railway",
+    "kingdom": "history",
+    "realm_hat": "history",
+    "title_zh": "台灣第一條鐵路的終點",
+    "title_en": "Terminus of Taiwan's First Railway",
+    "prompt_zh": "清領末期劉銘傳興建了台灣第一條鐵路（1893 年通車），它從基隆出發、經過台北，一路通到今天的哪一個城市？",
+    "prompt_en": "Built by Governor Liu Ming-chuan in the late Qing era (opened 1893), Taiwan's first railway ran from Keelung via Taipei to which city?",
+    "corpus_doc_id": "history_tea_railway",
+    "accepted_answers": ["新竹", "新竹市", "hsinchu"],
+    "forbidden_leak_tokens": ["新竹", "hsinchu"],
+    "math_expression": null,
+    "hint_ladder": [
+      {
+        "tier": 1,
+        "label_zh": "概念方向",
+        "label_en": "Concept Clue",
+        "zh": "注意別和 1908 年的縱貫鐵路混淆！劉銘傳時代的鐵路還沒修到台中或高雄，只到北台灣與桃竹苗一帶。",
+        "en": "Do not confuse it with the 1908 trunk line to Kaohsiung! Liu Ming-chuan's railway stopped in northern Taiwan."
+      },
+      {
+        "tier": 2,
+        "label_zh": "生活比喻",
+        "label_en": "Everyday Analogy",
+        "zh": "這個城市以「九降風」、貢丸、米粉聞名，今天也是台灣科學園區的重鎮。",
+        "en": "This city is famous in Taiwan for its strong winds, rice noodles, and today's Science Park."
+      },
+      {
+        "tier": 3,
+        "label_zh": "拆解步驟",
+        "label_en": "Step-by-Step Scaffold",
+        "zh": "從台北往南搭火車經過桃園之後，下一個寫著「新…」且第二字是植物「竹」的城市叫什麼？",
+        "en": "Heading south past Taoyuan from Taipei, the two-character city combines 'New' (新) and 'Bamboo' (竹). Which city is it?"
+      }
+    ]
+  }
+]
