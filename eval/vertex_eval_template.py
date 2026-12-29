@@ -1,4 +1,4 @@
-"""Phase 2 template: Run Vertex AI Evaluation (EvalTask) on the 50-case red-team benchmark.
+"""Unfinished template: prepare a Vertex AI EvalTask for the 50-case red-team benchmark.
 
 Note: Requires GCP credentials and incurs small Vertex AI Gemini token spend.
 Run `python eval/run_eval.py` for zero-cost local Phase 1 verification.

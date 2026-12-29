@@ -1,7 +1,7 @@
 [project]
 name = "chrono-guardian-v2"
 version = "2.0.0"
-description = "Chrono Guardian 2.0 — Multi-Agent Socratic Tutor on Google ADK & Vertex AI RAG Engine"
+description = "Chrono Guardian 2.0 — Rule-based Socratic tutor demo with planned Google ADK agents"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0",

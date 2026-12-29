@@ -1,7 +1,7 @@
 """3-Layer Anti-Leak, Prompt-Injection & Copyright/IP Safety Guardrails.
 
-Designed to work both directly in Phase 1 local evaluation and as Google ADK
-before_model_callback / after_model_callback hooks in Phase 2 Vertex AI mode.
+Called directly by the rule-based pipeline. The planned ADK callbacks in
+`adk_agents.py` reuse the same functions but are not executed yet.
 """
 
 from __future__ import annotations

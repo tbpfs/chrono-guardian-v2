@@ -73,7 +73,7 @@ These `LlmAgent` objects are defined with tools and `before_model_callback` / `a
 
 **How to read these numbers:** this is a regression suite for known cases, written alongside the rules it tests. It does not measure LLM quality or resistance to unseen attacks. Latency covers local code only, and cost is estimated from text length.
 
-The report JSON also holds `prompt_only_baseline_reference` values. Those are **unmeasured estimates**, so this README does not compare against them.
+There is no prompt-only baseline yet, so no comparison is claimed.
 
 ---
 

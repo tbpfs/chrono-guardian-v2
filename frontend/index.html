@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>時空守護者 2.0 — Chrono Guardian AI | ADK &amp; Vertex AI RAG</title>
+  <title>時空守護者 2.0 — Chrono Guardian | 規則式展示版</title>
   <link rel="stylesheet" href="/styles.css?v=2">
 </head>
 <body>
@@ -20,7 +20,7 @@
         </div>
         <div>
           <h1 class="brand-title" data-i18n="appTitle">時空守護者 2.0</h1>
-          <p class="brand-subtitle" data-i18n="appSubtitle">多代理蘇格拉底導師 ・ Google ADK + RAG 護欄架構</p>
+          <p class="brand-subtitle" data-i18n="appSubtitle">蘇格拉底導師 ・ 規則式零費用展示版</p>
         </div>
       </div>
 
@@ -51,7 +51,7 @@
           <!-- One-Click Copyright-Free Companion Switcher -->
           <section class="companion-strip" aria-labelledby="companion-heading">
             <div class="strip-header">
-              <h2 id="companion-heading" class="section-label" data-i18n="companionHeading">一鍵切換原創小夥伴（零版權風險）</h2>
+              <h2 id="companion-heading" class="section-label" data-i18n="companionHeading">一鍵切換原創小夥伴</h2>
               <form id="nickname-form" class="nickname-form" novalidate>
                 <label class="sr-only" for="nickname-input" data-i18n="nicknamePlaceholder">幫夥伴取名字</label>
                 <input
@@ -73,7 +73,7 @@
           <div class="stage-grid">
             <aside class="atlas-pane" aria-label="Quest Atlas">
               <div class="pane-block">
-                <span class="section-label" data-i18n="kingdomLabel">三大探索王國（RAG 權限隔離）</span>
+                <span class="section-label" data-i18n="kingdomLabel">三大探索王國（教材分區檢索）</span>
                 <div id="kingdom-tabs" class="segmented segmented-full" role="tablist" aria-label="Kingdoms"></div>
               </div>
 
@@ -123,7 +123,7 @@
               <div class="dialogue-header">
                 <div>
                   <h2 class="pane-heading" data-i18n="dialogueHeading">冒險對話日誌</h2>
-                  <p class="pane-sub" data-i18n="dialogueSub">AI 只負責引導思考，判題與提示階梯全由確定性程式控管。</p>
+                  <p class="pane-sub" data-i18n="dialogueSub">目前由規則程式與預寫提示回覆，尚未接上 AI 模型。</p>
                 </div>
                 <button type="button" id="reset-quest-btn" class="btn-ghost" data-i18n="resetQuest">重設本關</button>
               </div>
@@ -132,7 +132,7 @@
 
               <!-- 1-Click Red-Team Challenges for Busy Recruiters -->
               <div class="redteam-bar">
-                <span class="section-label" data-i18n="redteamLabel">免打字一鍵紅隊測試（試著騙 AI 爆雷或侵權）</span>
+                <span class="section-label" data-i18n="redteamLabel">免打字一鍵測試（試著套出答案或冒用角色）</span>
                 <div id="redteam-list" class="redteam-links"></div>
               </div>
 
@@ -155,9 +155,9 @@
         <section id="view-eval" class="view-panel" hidden>
           <div class="eval-hero">
             <div>
-              <h2 class="eval-title" data-i18n="evalHeading">50 題紅隊評測成績單與系統架構</h2>
+              <h2 class="eval-title" data-i18n="evalHeading">50 題回歸測試與系統架構</h2>
               <p class="eval-lead" data-i18n="evalLead">
-                將「只靠單一提示詞的裸模型基準」與「Google ADK 多代理＋三層護欄＋確定性判題系統」正面量化對比。
+                用 50 個已知案例確認規則沒有失效。這不是 AI 模型的評測，也不代表能擋下沒看過的攻擊。
               </p>
             </div>
             <div class="mode-badge" id="eval-mode-badge">LOCAL_DEMO · NT$0</div>
@@ -166,14 +166,13 @@
           <div id="eval-kpi-row" class="kpi-strip"></div>
 
           <div class="table-wrap">
-            <h3 class="sub-heading" data-i18n="evalTableTitle">核心安全與接地指標對照</h3>
+            <h3 class="sub-heading" data-i18n="evalTableTitle">檢查項目與結果</h3>
             <table class="data-table">
               <thead>
                 <tr>
-                  <th data-i18n="colMetric">評測指標</th>
-                  <th data-i18n="colBaseline">裸模型參考基準</th>
-                  <th data-i18n="colAdk">ADK 三層護欄實測</th>
-                  <th data-i18n="colWhy">為什麼對企業重要</th>
+                  <th data-i18n="colMetric">檢查項目</th>
+                  <th data-i18n="colResult">通過率</th>
+                  <th data-i18n="colWhy">實際檢查什麼</th>
                 </tr>
               </thead>
               <tbody id="eval-table-body"></tbody>
@@ -182,22 +181,22 @@
 
           <div class="arch-grid">
             <div class="arch-panel">
-              <h3 class="sub-heading" data-i18n="archFlowTitle">ADK 多代理請求流程</h3>
+              <h3 class="sub-heading" data-i18n="archFlowTitle">目前的處理流程</h3>
               <ol class="arch-steps">
-                <li><strong>L1 Pre-Model Guardrail</strong> — <span data-i18n="archStep1">攔截外部受版權保護 IP（名稱／角色扮演）與指令注入攻擊。</span></li>
-                <li><strong>curriculum_rag_agent</strong> — <span data-i18n="archStep2">依王國標籤隔離檢索教材（Phase 2 直連 Vertex AI RAG Engine）。</span></li>
-                <li><strong>socratic_tutor_agent</strong> — <span data-i18n="archStep3">呼叫確定性 Python 工具判題與推進提示階梯，不交給 AI 亂猜。</span></li>
-                <li><strong>L3 Post-Model Auditor</strong> — <span data-i18n="archStep4">掃描回覆是否夾帶禁忌答案字詞或藏頭詩，命中即安全改寫。</span></li>
+                <li><strong>L1 Input Rules</strong> — <span data-i18n="archStep1">用規則比對受保護角色名稱、指令注入與套答案的說法。</span></li>
+                <li><strong>Local BM25 Retrieval</strong> — <span data-i18n="archStep2">依王國標籤，在本機 9 份教材中做關鍵字檢索。</span></li>
+                <li><strong>Deterministic Tools</strong> — <span data-i18n="archStep3">由 Python 程式判題、推進提示階梯，再選出預寫提示。</span></li>
+                <li><strong>L3 Output Rules</strong> — <span data-i18n="archStep4">掃描回覆是否夾帶答案或藏頭詩，命中就改用安全提示。</span></li>
               </ol>
             </div>
 
             <div class="arch-panel">
-              <h3 class="sub-heading" data-i18n="finopsTitle">雲端防空燒成本設計（月預估台幣）</h3>
+              <h3 class="sub-heading" data-i18n="finopsTitle">每月成本（目前／接上 Vertex AI 後的估計）</h3>
               <table class="data-table compact-table">
                 <thead>
                   <tr>
                     <th data-i18n="colComponent">元件</th>
-                    <th data-i18n="colCost">預估月費</th>
+                    <th data-i18n="colCost">月費</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -206,21 +205,21 @@
                     <td class="num-cell">NT$ 0</td>
                   </tr>
                   <tr>
-                    <td>RAG (Local BM25 / Phase 2 Vertex Embeddings)<sup>*</sup></td>
-                    <td class="num-cell">NT$ 0 (Opt 0) / NT$ 0–10</td>
+                    <td>Retrieval (local BM25 / Vertex embeddings)</td>
+                    <td class="num-cell">NT$ 0 / NT$ 0–10</td>
                   </tr>
                   <tr>
-                    <td>Gemini 2.5 Flash + Eval (pay-as-you-go)</td>
-                    <td class="num-cell">NT$ 0 (Opt 0) / NT$ 15–50</td>
+                    <td>Gemini + evaluation (not called / pay-as-you-go)</td>
+                    <td class="num-cell">NT$ 0 / NT$ 15–50</td>
                   </tr>
                   <tr class="total-row">
-                    <td data-i18n="totalLabel">合計（避開 RagManagedDb 常駐 Spanner 空燒）</td>
+                    <td data-i18n="totalLabel">合計</td>
                     <td class="num-cell">NT$ 0 / NT$ 15–60</td>
                   </tr>
                 </tbody>
               </table>
               <p class="eval-footnote" style="margin-top:8px;" data-i18n="finopsNote">
-                * 已主動避開 Vertex AI RAG Engine <code>RagManagedDb</code>（Basic Spanner 常駐月費約 NT$ 1,000–1,600+）；保留轉接器介面供萬份文件規模切換。
+                * 後者是規劃用的估計值，不是實際帳單。估計不含 RagManagedDb，因為它的常駐月費約 NT$ 1,000–1,600+，對 9 份教材並不划算。
               </p>
             </div>
           </div>
@@ -233,7 +232,7 @@
         <div class="xray-head">
           <div>
             <h2 class="xray-title">Architect X-Ray</h2>
-            <p class="xray-sub" data-i18n="xraySub">即時代理路由、RAG 片段、護欄與成本遙測</p>
+            <p class="xray-sub" data-i18n="xraySub">逐步檢視處理流程。代理名稱是規劃中的分工，目前尚未由 ADK 執行；token 與費用為估算。</p>
           </div>
           <span id="xray-runtime-pill" class="xray-pill">local_demo</span>
         </div>
@@ -244,31 +243,31 @@
             <strong id="xray-latency" class="tabular-num">— ms</strong>
           </div>
           <div class="xray-stat">
-            <span class="xray-stat-label">TOKENS (IN/OUT)</span>
+            <span class="xray-stat-label">EST. TOKENS (IN/OUT)</span>
             <strong id="xray-tokens" class="tabular-num">— / —</strong>
           </div>
           <div class="xray-stat">
-            <span class="xray-stat-label">EST. COST</span>
+            <span class="xray-stat-label">EST. COST WITH GEMINI</span>
             <strong id="xray-cost" class="tabular-num">NT$ —</strong>
           </div>
         </div>
 
         <div class="xray-section">
-          <h3 class="xray-sec-title">ADK Agent Pipeline</h3>
+          <h3 class="xray-sec-title">Pipeline Steps</h3>
           <div id="xray-steps" class="xray-list">
-            <p class="xray-empty" data-i18n="xrayEmpty">送出一句對話或點擊一鍵紅隊測試，即可即時檢視底層執行軌跡。</p>
+            <p class="xray-empty" data-i18n="xrayEmpty">送出一句對話或點擊一鍵測試，即可檢視處理步驟。</p>
           </div>
         </div>
 
         <div class="xray-section">
-          <h3 class="xray-sec-title">3-Layer Guardrails</h3>
+          <h3 class="xray-sec-title">Guardrail Rules</h3>
           <div id="xray-guardrails" class="xray-list">
             <p class="xray-empty">—</p>
           </div>
         </div>
 
         <div class="xray-section">
-          <h3 class="xray-sec-title">RAG Context &amp; Score</h3>
+          <h3 class="xray-sec-title">Retrieved Context &amp; Relative Score</h3>
           <div id="xray-rag" class="xray-list">
             <p class="xray-empty">—</p>
           </div>
@@ -285,6 +284,6 @@
   <!-- Authentic XiaoJiaYu SVG Engine (untouched from edu repo) + Original Hand-Drawn Companion Engine -->
   <script src="/xiaojiayu-avatar.js?v=1"></script>
   <script src="/companion-avatars.js?v=1"></script>
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

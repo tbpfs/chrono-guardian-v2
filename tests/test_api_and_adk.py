@@ -1,4 +1,4 @@
-"""Integration tests for FastAPI endpoints, static boundary security, and Google ADK."""
+"""Integration tests for FastAPI endpoints, static boundary security, and planned ADK agents."""
 
 from fastapi.testclient import TestClient
 
@@ -9,7 +9,7 @@ from backend.tools import verify_math_expression
 client = TestClient(app)
 
 
-def test_real_google_adk_agent_hierarchy() -> None:
+def test_planned_adk_agent_hierarchy_is_defined() -> None:
     assert root_agent.name == "chrono_guardian_coordinator"
     sub_names = {a.name for a in root_agent.sub_agents}
     assert {"safety_auditor_agent", "curriculum_rag_agent", "socratic_tutor_agent"} <= sub_names
@@ -34,6 +34,8 @@ def test_noindex_headers_and_bootstrap() -> None:
     r_boot = client.get("/api/bootstrap")
     assert r_boot.status_code == 200
     data = r_boot.json()
+    assert data["model"] == "none (rule-based)"
+    assert data["adk_executed"] is False
     assert len(data["companions"]) == 5
     assert [c["id"] for c in data["companions"]] == ["xiaojiayu", "cat", "dino", "shiba", "bunny"]
     assert len(data["kingdoms"]) == 3
@@ -65,7 +67,8 @@ def test_chat_lifecycle_and_nickname_guard() -> None:
     assert d1["solved"] is False
     assert d1["hint_tier"] == 2
     assert len(d1["citations"]) >= 1
-    assert "xray_trace" in d1
+    assert d1["xray_trace"]["model"] == "none (rule-based)"
+    assert d1["xray_trace"]["adk_executed"] is False
 
     r_right = client.post(
         "/api/chat",

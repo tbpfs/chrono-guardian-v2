@@ -2,8 +2,9 @@
 
 Phase 1 uses a zero-cost, deterministic BM25-inspired local retriever with
 CJK-bigram + English tokenization so demos and tests run offline at NT$0.
-Phase 2 swaps seamlessly to Vertex AI RAG Engine (RagManagedDb) when
-LLM_MODE=vertex_ai and VERTEX_RAG_CORPUS is configured.
+A Vertex AI RAG Engine adapter is selected when LLM_MODE=vertex_ai,
+VERTEX_PROJECT_ID, and VERTEX_RAG_CORPUS are set. It has not been tested against
+a live corpus.
 """
 
 from __future__ import annotations
@@ -162,7 +163,7 @@ class LocalBM25CorpusRetriever:
             )
 
         scored.sort(key=lambda item: item.score, reverse=True)
-        # Normalize top score into a readable 0.00-0.99 confidence range for X-Ray UI
+        # Rescale scores for display. They are relative to the top hit, not confidence.
         if scored:
             max_s = max(scored[0].score, 1.0)
             scored = [
@@ -173,7 +174,7 @@ class LocalBM25CorpusRetriever:
 
 
 class VertexAIRagRetriever:
-    """Phase 2 adapter backed by Google Cloud Vertex AI RAG Engine (RagManagedDb)."""
+    """Untested adapter for Vertex AI RAG Engine that falls back to local BM25."""
 
     def __init__(self, project_id: str, location: str, rag_corpus: str) -> None:
         self.project_id = project_id
@@ -221,7 +222,8 @@ class VertexAIRagRetriever:
                 )
             return results or self._fallback.retrieve(query=query, kingdom=kingdom, doc_id=doc_id, top_k=top_k)
         except Exception:
-            # Safe degradation prevents classroom downtime if Vertex endpoint hiccups
+            # Any failure, including a missing `vertexai` package, silently uses local BM25.
+            # Only the `backend` field on each chunk shows which retriever answered.
             return self._fallback.retrieve(query=query, kingdom=kingdom, doc_id=doc_id, top_k=top_k)
 
 

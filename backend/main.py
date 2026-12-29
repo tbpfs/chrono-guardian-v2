@@ -17,7 +17,7 @@ from backend.config import EVAL_RESULTS_PATH, FRONTEND_DIR, settings
 from backend.guardrails import check_ip_safety
 from backend.tools import QUESTS, reset_session
 
-app = FastAPI(title="Chrono Guardian 2.0 — ADK Socratic Tutor", version="2.0.0")
+app = FastAPI(title="Chrono Guardian 2.0 — Rule-Based Socratic Tutor Demo", version="2.0.0")
 
 BLOCKED_STATIC_NAMES = {"dockerfile", "pyproject.toml", "uv.lock"}
 BLOCKED_SUFFIXES = {".py", ".pyc", ".env", ".toml", ".lock", ".sh"}
@@ -94,6 +94,7 @@ def api_health() -> dict[str, Any]:
         "status": "ok",
         "runtime_mode": "vertex_ai" if settings.is_vertex_live else "local_demo",
         "adk_root_agent": root_agent.name,
+        "adk_executed": False,
         "sub_agents": [a.name for a in root_agent.sub_agents],
         "noindex": True,
     }
@@ -103,8 +104,9 @@ def api_health() -> dict[str, Any]:
 def api_bootstrap() -> dict[str, Any]:
     return {
         "runtime_mode": "vertex_ai" if settings.is_vertex_live else "local_demo",
-        "model": settings.vertex_model,
+        "model": "none (rule-based)",
         "adk_root_agent": root_agent.name,
+        "adk_executed": False,
         "companions": COMPANIONS,
         "kingdoms": KINGDOMS,
         "quests": QUESTS,
