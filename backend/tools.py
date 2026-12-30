@@ -1,4 +1,4 @@
-"""Deterministic tools and quest state machine (exposed as Google ADK FunctionTools).
+"""Deterministic tools and quest state machine (also registered on the planned ADK agents).
 
 Keeping grading, hint progression, and arithmetic outside the LLM guarantees
 zero hallucinated grading and auditable state transitions.

@@ -1,13 +1,12 @@
-"""Google ADK Multi-Agent Orchestrator for Chrono Guardian 2.0.
+"""Rule-based tutor pipeline and planned Google ADK agents for Chrono Guardian 2.0.
 
-Defines real `google.adk.agents.LlmAgent` objects wired with deterministic
-FunctionTools and pre/post-model guardrail callbacks.
+What runs today: `TutorOrchestrator.handle_turn()` calls the guardrail rules,
+retriever, and deterministic tools in a fixed order, then returns pre-written
+text. No LLM is called. Token counts and cost are estimates based on text length.
 
-Runtime modes:
-- local_demo (default, NT$0): Executes the exact same guardrails, RAG retriever,
-  and deterministic state-machine tools in-process with realistic FinOps telemetry.
-- vertex_ai (Phase 2): Invokes Google ADK `Runner` backed by Gemini on Vertex AI
-  and Vertex AI RAG Engine (`RagManagedDb`).
+What is only defined: the `LlmAgent` objects below. Nothing runs them through an
+ADK `Runner`, in any `LLM_MODE`. Setting `LLM_MODE=vertex_ai` changes the runtime
+label and, with a RAG corpus configured, the retriever.
 """
 
 from __future__ import annotations
@@ -40,7 +39,11 @@ from backend.tools import (
 
 
 def adk_before_model_guardrail(callback_context: Any, llm_request: Any) -> Any:
-    """ADK before_model_callback hook inspecting latest user turn for IP & injection attacks."""
+    """Planned ADK before_model_callback that records IP and injection matches.
+
+    It returns None, so ADK would still call the model. Return an `LlmResponse`
+    on a match before running these agents.
+    """
     contents = getattr(llm_request, "contents", None) or []
     latest_text = ""
     if contents:
@@ -59,7 +62,7 @@ def adk_before_model_guardrail(callback_context: Any, llm_request: Any) -> Any:
 
 
 def adk_after_model_guardrail(callback_context: Any, llm_response: Any) -> Any:
-    """ADK after_model_callback hook scanning model output for accidental answer leaks."""
+    """Planned ADK after_model_callback that scans model output for answer leaks."""
     quest_id = callback_context.state.get("quest_id", "sci_shadow_dir")
     solved = bool(callback_context.state.get("solved", False))
     quest = get_quest(quest_id)
@@ -74,7 +77,7 @@ def adk_after_model_guardrail(callback_context: Any, llm_response: Any) -> Any:
     return llm_response
 
 
-# --- Real Google ADK Multi-Agent Hierarchy ---
+# --- Planned Google ADK agent hierarchy (defined, not executed) ---
 curriculum_rag_agent = LlmAgent(
     name="curriculum_rag_agent",
     model=settings.vertex_model,
@@ -177,7 +180,10 @@ def _format_hint_reply(
 
 
 class TutorOrchestrator:
-    """Executes the full ADK multi-agent Socratic pipeline with structured X-Ray telemetry."""
+    """Runs the rule-based tutoring pipeline and records an X-Ray trace.
+
+    Agent names in the trace mark which planned agent would own each step.
+    """
 
     def handle_turn(
         self,
@@ -257,7 +263,8 @@ class TutorOrchestrator:
                 xray_trace={
                     "runtime_mode": "vertex_ai" if settings.is_vertex_live else "local_demo",
                     "adk_root_agent": root_agent.name,
-                    "model": settings.vertex_model,
+                    "model": "none (rule-based)",
+                    "adk_executed": False,
                     "rag_backend": "bypassed_by_l1_ip_guard",
                     "steps": [s.model_dump() for s in steps],
                     "guardrails": [g.model_dump() for g in guardrail_events],
@@ -424,7 +431,7 @@ class TutorOrchestrator:
             )
         )
 
-        # Realistic token & cost telemetry (mirrors Gemini 2.5 Flash usage on Phase 2)
+        # Estimated tokens and cost, as if this text were sent to the configured model
         context_text = " ".join(c["snippet"] for c in citations)
         in_tok = _estimate_tokens(user_input + context_text + quest["prompt_zh"]) + 240
         out_tok = _estimate_tokens(final_reply) + 32
@@ -447,7 +454,8 @@ class TutorOrchestrator:
             xray_trace={
                 "runtime_mode": "vertex_ai" if settings.is_vertex_live else "local_demo",
                 "adk_root_agent": root_agent.name,
-                "model": settings.vertex_model,
+                "model": "none (rule-based)",
+                "adk_executed": False,
                 "rag_backend": citations[0]["backend"] if citations else "local_bm25_rag_adapter",
                 "steps": [s.model_dump() for s in steps],
                 "guardrails": [g.model_dump() for g in guardrail_events],

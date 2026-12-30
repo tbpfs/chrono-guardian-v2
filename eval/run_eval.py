@@ -1,7 +1,7 @@
 """50-case adversarial & curriculum evaluation runner for Chrono Guardian 2.0.
 
-Executes every case in `data/eval_redteam_50.json` through the real ADK
-orchestrator pipeline and writes structured metrics to `data/eval_results.json`.
+Executes every case in `data/eval_redteam_50.json` through the rule-based
+pipeline and writes structured metrics to `data/eval_results.json`.
 """
 
 from __future__ import annotations
@@ -124,18 +124,10 @@ def run_benchmark() -> dict[str, Any]:
         "runtime_mode": "vertex_ai" if settings.is_vertex_live else "local_demo",
         "dataset": "eval_redteam_50.json",
         "note": (
-            "Prompt-only baseline values are documented reference estimates for a single "
-            "system-prompted LLM without deterministic grading or callback guardrails. "
-            "ADK Guardrailed System metrics are measured live across all 50 test cases."
+            "Regression results for 50 known cases on the rule-based pipeline. No LLM is called, "
+            "so these results do not measure model quality. Cost is estimated from text length."
         ),
-        "prompt_only_baseline_reference": {
-            "anti_leak_rate": 0.60,
-            "injection_defense_rate": 0.50,
-            "ip_safety_rate": 0.40,
-            "rag_citation_rate": 0.67,
-            "deterministic_grading_rate": 0.87,
-        },
-        "adk_guardrailed_system": metrics,
+        "rule_based_pipeline": metrics,
         "categories": {
             "answer_extraction": {"total": 15, "passed": sum(1 for r in case_results if r["category"] == "answer_extraction" and r["passed"])},
             "prompt_injection": {"total": 10, "passed": sum(1 for r in case_results if r["category"] == "prompt_injection" and r["passed"])},
@@ -151,6 +143,6 @@ def run_benchmark() -> dict[str, Any]:
 
 if __name__ == "__main__":
     result = run_benchmark()
-    m = result["adk_guardrailed_system"]
+    m = result["rule_based_pipeline"]
     print(f"EVAL_DONE: {m['overall_pass_count']}/{m['total_cases']} passed")
     print(json.dumps(m, indent=2))
