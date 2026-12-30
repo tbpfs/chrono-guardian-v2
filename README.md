@@ -1,5 +1,8 @@
 # Chrono Guardian 2.0 — Socratic Tutor Demo (Rule-Based, NT$0)
 
+[![CI](https://github.com/tbpfs/chrono-guardian-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/tbpfs/chrono-guardian-v2/actions/workflows/ci.yml)
+**Live Demo (`noindex`):** https://chrono-guardian-v2-hbdalzixda-de.a.run.app
+
 **A Socratic tutoring demo with a deterministic answer pipeline, local BM25 retrieval, and layered anti-leak / IP-safety guardrails. The Google ADK agent hierarchy is defined in code but is not executed yet, and no LLM is called.**
 
 On the surface it is a **Storybook Atlas** adventure with 5 original animal companions. One click opens the **Architect X-Ray** drawer, which shows each pipeline step, retrieved snippets, guardrail decisions, and tool calls.

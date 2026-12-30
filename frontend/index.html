@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>時空守護者 2.0 — Chrono Guardian | 規則式展示版</title>
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=3">
 </head>
 <body>
   <div class="app-shell">
@@ -125,7 +125,15 @@
                   <h2 class="pane-heading" data-i18n="dialogueHeading">冒險對話日誌</h2>
                   <p class="pane-sub" data-i18n="dialogueSub">目前由規則程式與預寫提示回覆，尚未接上 AI 模型。</p>
                 </div>
-                <button type="button" id="reset-quest-btn" class="btn-ghost" data-i18n="resetQuest">重設本關</button>
+                <div class="dialogue-actions">
+                  <button type="button" id="auto-demo-btn" class="btn-secondary btn-demo">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                      <polygon points="4,2.5 13.5,8 4,13.5"></polygon>
+                    </svg>
+                    <span data-i18n="autoDemoBtn">10 秒自動演示</span>
+                  </button>
+                  <button type="button" id="reset-quest-btn" class="btn-ghost" data-i18n="resetQuest">重設本關</button>
+                </div>
               </div>
 
               <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
@@ -284,6 +292,6 @@
   <!-- Authentic XiaoJiaYu SVG Engine (untouched from edu repo) + Original Hand-Drawn Companion Engine -->
   <script src="/xiaojiayu-avatar.js?v=1"></script>
   <script src="/companion-avatars.js?v=1"></script>
-  <script src="/app.js?v=3"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>

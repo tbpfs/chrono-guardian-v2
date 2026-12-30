@@ -1,5 +1,7 @@
 """Integration tests for FastAPI endpoints, static boundary security, and planned ADK agents."""
 
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from backend.adk_agents import root_agent
@@ -26,6 +28,11 @@ def test_noindex_headers_and_bootstrap() -> None:
     assert r_index.status_code == 200
     assert "noindex, nofollow" in r_index.headers.get("x-robots-tag", "")
     assert 'content="noindex, nofollow"' in r_index.text
+    assert 'id="auto-demo-btn"' in r_index.text
+    assert "styles.css?v=3" in r_index.text
+
+    ci_path = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "ci.yml"
+    assert ci_path.is_file()
 
     r_robots = client.get("/robots.txt")
     assert r_robots.status_code == 200

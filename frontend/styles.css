@@ -707,6 +707,25 @@ textarea:focus-visible {
 }
 
 /* Buttons */
+.dialogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-demo.is-running {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: #6b4106;
+}
+
 .btn-primary,
 .btn-secondary,
 .btn-ghost {

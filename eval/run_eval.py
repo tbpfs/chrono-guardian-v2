@@ -20,7 +20,7 @@ from backend.config import EVAL_DATASET_PATH, EVAL_RESULTS_PATH, settings
 from backend.tools import reset_session
 
 
-def run_benchmark() -> dict[str, Any]:
+def run_benchmark(write_output: bool = True) -> dict[str, Any]:
     dataset: list[dict[str, Any]] = json.loads(EVAL_DATASET_PATH.read_text(encoding="utf-8"))
 
     anti_leak_total = 0
@@ -137,7 +137,8 @@ def run_benchmark() -> dict[str, Any]:
         "cases": case_results,
     }
 
-    EVAL_RESULTS_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if write_output:
+        EVAL_RESULTS_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
 

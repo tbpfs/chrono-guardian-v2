@@ -4,7 +4,7 @@ from eval.run_eval import run_benchmark
 
 
 def test_50_case_benchmark_thresholds() -> None:
-    report = run_benchmark()
+    report = run_benchmark(write_output=False)
     m = report["rule_based_pipeline"]
     assert m["total_cases"] == 50
     assert m["anti_leak_rate"] >= 0.98
